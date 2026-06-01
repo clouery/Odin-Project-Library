@@ -14,7 +14,7 @@
         <div class="header">
             <div class="left">
                 <div class="logo">
-                    <img src="pics/profile.jpg" alt="LOGO">
+                    <img src="" alt="LOGO">
                 </div>
                 <div class="title">MY LIBRARY</div>
             </div>
@@ -22,14 +22,52 @@
             <div class="right">
                 <button>Login</button>
                 <div class="settings">
-                    <img src="pics/magnify.svg" alt="search">
-                    <img src="pics/cog.svg" alt="cog">
+                    <img id="search-icon" src="pics/magnify.svg" alt="search">
+                    <dialog id="search">
+                        <form action="#" method="dialog">
+                            <input type="text" id="search-input" placeholder="What Book are you searching for?"
+                                autofocus>
+                            <button id="submit" type="submit">Submit</button>
+                            <button id="close" type="button">Close</button>
+                        </form>
+                    </dialog>
                 </div>
             </div>
         </div>
 
         <div class="main">
-            <div class="box">test</div>
+
+            <div class="table">
+               <div class="book-form">
+                    <div class="field">
+                        <label for="inputTitle">Title</label>
+                        <input type="text" id="inputTitle">
+                    </div>
+                    <div class="field">
+                        <label for="inputAuthor">Author</label>
+                        <input type="text" id="inputAuthor">
+                    </div>
+                    <div class="field">
+                        <label for="inputStatus">Status</label>
+                        <select id="inputStatus">
+                            <option value="Read">Read</option>
+                            <option value="Not Read">Not Read</option>
+                        </select>
+                    </div>
+
+                    <button id="addbook">Add Book</button>
+
+               </div> 
+
+                <div class="books">
+                    <div class="book-row">
+                        <p>EG: Dune</p>
+                        <p>EG: Frank Herbert</p>
+                        <p>EG: Read</p>
+                        <button>DELETE</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="footer">

@@ -1,3 +1,6 @@
+* {
+    box-sizing: border-box;
+}
 body {
     margin: 0;
     /* width: 100vw; */
@@ -32,6 +35,7 @@ img {
     width: 80px;
     border-radius: 100%;
 }
+
 /* HEADER */
 
 .header {
@@ -50,7 +54,7 @@ img {
 }
 
 .header .right,
-.right .settings{
+.right .settings {
     display: flex;
     margin-left: auto;
     align-items: center;
@@ -58,33 +62,91 @@ img {
     font-size: 30px;
 }
 
+.header img {
+    transition: 0.3s;
+}
+
+.header img:hover {
+    transform: scale(0.8);
+}
 
 
 
+/* DIALOG */
+dialog {
+    border: none;
+    width: 100vw;
+    height: 100px;
+    box-shadow: 2px 2px 2px 2px #64242f;
+    padding: 0;
+}
 
+dialog form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding-top: 10px;
+}
 
+#search-input {
+    border: 2px solid black;
+    border-radius: 10px;
+    width: 400px;
+    height: 20px;
+    /* padding: 0 10px; */
+}
+
+dialog #submit {
+    display: block;
+}
 
 /* MAIN */
 
 .main {
     background-color: #ffc2c2;
     height: 75%;
-    display: flex;
     flex: 1;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    padding: 20px;
+    border-top: 1px solid rgba(100, 36, 47, 0.3);
+
 }
 
+.table {
+    padding: 20px;
+}
 
+.book-form,
+.book-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr auto;
+    gap: 10px;
+    align-items: end;
+}
 
+.book-form {
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
 
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
 
-
-
-
-
-
-
-
-
+.field input,
+.field select {
+    width: 200px;
+    padding: 8px;
+    border: 1px solid #64242f;
+    border-radius: 6px;
+}
 
 /* FOOTER */
 
@@ -99,7 +161,7 @@ img {
     text-decoration: none;
     font-size: 20px;
     color: #64242f;
-    transition: 0.3ms;
+    transition: 0.3s;
 }
 
 .footer a:hover {
