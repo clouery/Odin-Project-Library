@@ -3,58 +3,109 @@ const searchIcon = document.getElementById('search-icon');
 const searchDialog = document.getElementById('search');
 const searchInput = document.getElementById('search-input');
 const searchForm = document.querySelector('dialog form');
-const addBook = document.getElementById('addbook');
-
-
+// SEARCH
 searchIcon.addEventListener('click', (event) => {
     searchDialog.showModal();
     searchInput.focus();
 });
-
-// Search btn
-// searchForm.addEventListener('submit', (event) => {
-//     event.preventDefault(); //prevent refresh
-//     const searchTerm = searchInput.value.trim().toLowerCase();
-
-//     // search logic
-// });
-
-// auto search
-searchInput.addEventListener('input', (event) => {
-    const term = searchInput.value.toLowerCase();
-    const match = library.filter((book) => {
-        return book.title.toLowerCase().includes(term) || book.author.toLowerCase().includes(term);
-    });
-
-    console.log(match);
-    // display in main
-})
+// // auto search
+searchInput.addEventListener('input', () => {
+    searchTerm = searchInput.value.toLowerCase();
+    renderLibrary();
+});
 
 
 
 
 // LIBRARY
 const library = [];
+let searchTerm = '';
+const addBook = document.getElementById('addbook');
 
+addBook.addEventListener('click', (event) => {
+    const title = document.getElementById('inputTitle').value;
+    const author = document.getElementById('inputAuthor').value;
+    const status = document.getElementById('inputStatus').value;
+    
+    if (!title.trim() || !author.trim()) return;
 
-function Book(title, author, pages, read) {
+    const book = new Book(title, author, status);
+    library.push(book);
+    renderLibrary();
+
+    document.getElementById('inputTitle').value = '';
+    document.getElementById('inputAuthor').value = '';
+    document.getElementById('inputStatus').value = 'Read';
+
+})
+
+function Book(title, author, read) {
     this.title = title;
     this.author = author;
-    this.pages = pages;
     this.read = read;
     this.id = crypto.randomUUID();
 };
 
 Book.prototype.info = function () {
-    return `${this.title} by ${this.author} has ${this.pages} pages. ${this.read}`;
+    return `${this.title} by ${this.author}. ${this.read}`;
 }
 
-addBook.addEventListener('click', ()=> {
-    
-})
+Book.prototype.toggleRead = function () {
+    this.read = this.read === 'Read' ? 'Not Read' : 'Read';
+}
 
-function addToLibrary() {
-    const newBook = new Book(title, author, pages, read);
 
-    library.push(newBook);
+
+function renderLibrary() {
+
+    const books = document.querySelector('.books');
+    books.innerHTML = "";
+
+    const filtered = library.filter(book =>
+        book.title.toLowerCase().includes(searchTerm) ||
+        book.author.toLowerCase().includes(searchTerm)
+    );
+    filtered.forEach((book) => {
+        const row = document.createElement('div');
+        row.classList.add('book-row');
+
+        const titlePara = document.createElement('p');
+        const authorPara = document.createElement('p');
+        const statusBtn = document.createElement('button');
+
+        // DELETE handler
+        const delBtn = document.createElement('button');
+        delBtn.textContent = "DELETE";
+        delBtn.addEventListener('click', (event) => {
+            const index = library.findIndex(b => b.id === book.id);
+
+            if (index !== -1) {
+                // remove from the library
+                library.splice(index, 1);
+            }
+
+            renderLibrary();
+        })
+
+        // toggle read
+        statusBtn.addEventListener('click', () => {
+            book.toggleRead();
+            renderLibrary();
+        });
+
+        titlePara.textContent = `${book.title}`;
+        authorPara.textContent = `${book.author}`;
+        statusBtn.textContent = book.read;
+        statusBtn.classList.add('status-btn');
+        
+        row.appendChild(titlePara);
+        row.appendChild(authorPara);
+        row.appendChild(statusBtn);
+        row.appendChild(delBtn);
+
+        row.dataset.id = book.id;
+
+        books.appendChild(row);
+    })
+
 }

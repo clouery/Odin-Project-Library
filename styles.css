@@ -1,6 +1,7 @@
 * {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     /* width: 100vw; */
@@ -120,16 +121,27 @@ dialog #submit {
     padding: 20px;
 }
 
+.books {
+    display: grid;
+    gap: 20px;
+}
+
 .book-form,
 .book-row {
     display: grid;
     grid-template-columns: 2fr 2fr 1fr auto;
     gap: 10px;
-    align-items: end;
+    align-items: center;
+}
+
+.book-row button,
+.book-form button {
+    justify-self: center; /* horizontally center in cell */
+    width: fit-content;
 }
 
 .book-form {
-    border-bottom: 1px solid rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
     padding-bottom: 15px;
     margin-bottom: 15px;
 }
@@ -147,6 +159,7 @@ dialog #submit {
     border: 1px solid #64242f;
     border-radius: 6px;
 }
+
 
 /* FOOTER */
 
